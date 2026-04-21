@@ -1,0 +1,71 @@
+import { Button, ListView, HorizontalBox } from "std-widgets.slint";
+
+export component tabs inherits Rectangle {
+    in property <int> groups: 5;
+    out property <int> groupid: 0;
+
+    width: 50px;
+    background:@linear-gradient(45deg, #000000, #76c5fd);
+    ListView {
+        for i in groups :
+        Rectangle {
+            Text {text: "Group\n"+ (i+1);}
+            width: 100%;
+            height: root.height/Math.min(groups, 10);
+            border-radius: 4px;
+            border-color: #55555592;
+            border-width: 1px;
+            background: (area.pressed ? #ffffff67 : #ffffffa2);
+            area := TouchArea {
+                clicked => {
+                    groupid = i
+                }
+            }
+            animate background {
+                easing: ease-in-out;
+                duration: 0.1s;
+            }
+        }
+
+    }
+}
+
+export component emojilist inherits Rectangle {
+    // ( "\\u...d",)|( "\\U*........",)
+    callback button-pressed(string); 
+
+    in-out property <[string]> emojis: [
+        "😀", "😃", "😄", "😁", "😆", "😅", "🤣", "😂", "🙂", "🙃", "😉", "😊", "😇", "🥰", "😍", "🤩", "😘", "😗", "☺", "😚", "😙", "🥲", "😋", "😛", "😜", "🤪", "😝", "🤑"
+    ];
+
+    in property <int> in_row: 9;
+
+    ListView {
+        for y in Math.ceil(emojis.length/in_row) : Rectangle {
+            background:@linear-gradient(45deg, #191d1d, #8f9599);
+            width: 100%;
+            height: 40px;
+            HorizontalBox {
+                alignment: start;
+                for x in in_row: Rectangle {
+                    width: 30px;
+                    height: 30px;
+                    background: (area.pressed ? #ffffff6f : #ffffff29);
+                    border-radius: 1px;
+                    Text {text: emojis[ y*in_row + x]; font-size: 24px;}
+                    area := TouchArea {
+                        clicked => {
+                            if (y*in_row + x) < emojis.length {
+                                button-pressed(emojis[ y*in_row + x])
+                            }
+                        }
+                    }
+                    animate background {
+                        easing: ease-in-out;
+                        duration: 0.1s;
+                    }
+                }
+            }
+        }
+    }
+}
