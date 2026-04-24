@@ -1,11 +1,14 @@
 import { TabWidget, VerticalBox, Button, LineEdit } from "std-widgets.slint";
 import { tabs, emojilist } from "widgets.slint";
+import "./assets/NotoEmoji-Regular.ttf";
+
 export component MainWindow inherits Window {
     title: "EMOJIJIJIJIJIJ";
     always-on-top: true;
-    width: 400px;
+    width: 410px;
     height: 200px;
 
+    default-font-family: "Noto Emoji Regular";
     //callback emoj-pressed(string);
     function emoj-pressed(e:string) {
         debug(e);
@@ -62,14 +65,15 @@ export component MainWindow inherits Window {
                     area := TouchArea {
                         clicked => {linedit.text = ""}
                     }
+                    animate background {
+                        easing: ease-in-out; duration: 0.1s;
+                    }
                 }
                 linedit := TextInput {
                     text: "";
-                    //width: max(parent.width, self.preferred-width);
                     vertical-alignment: center;
                     font-size: 16px;
                     property <string> text_last;
-                    
                     edited => {
                         if self.text.character-count > 1024 {
                             self.text = text_last

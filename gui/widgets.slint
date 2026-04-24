@@ -5,10 +5,9 @@ export component tabs inherits Rectangle {
     out property <int> groupid: 0;
 
     width: 50px;
-    background:@linear-gradient(45deg, #000000, #76c5fd);
+    background:@linear-gradient(45deg, #00263f, #0a6bfd);
     ListView {
-        for i in groups :
-        Rectangle {
+        for i in groups : Rectangle {
             Text {text: "Group\n"+ (i+1);}
             width: 100%;
             height: root.height/Math.min(groups, 10);
@@ -45,13 +44,22 @@ export component emojilist inherits Rectangle {
             background:@linear-gradient(45deg, #191d1d, #8f9599);
             width: 100%;
             height: 40px;
-            HorizontalBox {
+            HorizontalLayout {
                 alignment: start;
                 for x in in_row: Rectangle {
-                    width: 30px;
-                    height: 30px;
-                    background: (area.pressed ? #ffffff6f : #ffffff29);
-                    border-radius: 1px;
+
+                    states [
+                        yeah when (y*in_row + x) < emojis.length : {
+                            width:40px;
+                            height: 40px;
+                            background: area.pressed ? #9bff82c3 : (area.has-hover ? #ffffff6f : #ffffff00) ;
+                            border-radius: 1px; 
+                        }
+                    ]
+
+                    HorizontalBox { Rectangle {
+                        background: #ffffff29;
+                    } }
                     Text {text: emojis[ y*in_row + x]; font-size: 24px;}
                     area := TouchArea {
                         clicked => {
