@@ -1,5 +1,7 @@
 # emojiji
-my shitty emoji picker
-![omg](./screenshot.png)
+My shitty emoji picker
+![screenshot](./screenshot.png)
 # configuration
-in text file `.config/emojis`
+In file `.config/emojis`:
+- each char is an 'emoji'
+- new line == new group.

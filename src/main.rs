@@ -1,10 +1,7 @@
-use iced::Font;
 use unicode_segmentation::UnicodeSegmentation;
-use std::{fs, vec};
-use std::thread;
-use std::time::Duration;
+use std::fs;
 use iced::{Task, Element, Length, /*Length::Fill, Padding,*/ widget::{/*Column, Row, Text, TextInput, button,*/ text, column, row, scrollable, text_editor}};
-use iced::widget::{Row, button, container, progress_bar, space, text_input};
+use iced::widget::{Row, button, container, space};
 
 #[derive(Debug, Clone)]
 enum Message {
@@ -71,8 +68,10 @@ fn main() {
     .window_size(
         iced::Size::new(400f32, 300f32)
     )
-    .resizable(false)
+    .resizable(false) //why didnt that working
+
     // .font(include_bytes!("../assets/NotoColorEmoji-Regular.ttf"))
+
     .run()
     .unwrap();
 }
