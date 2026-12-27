@@ -4,8 +4,8 @@ version = "0.1.9"
 edition = "2024"
 
 [dependencies]
-slint = "1.14.1"
 arboard = "3.2"
+iced = "0.14.0"
 unicode-segmentation = "1.13.2"
 
 [build-dependencies]
