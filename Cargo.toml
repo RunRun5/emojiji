@@ -1,11 +1,8 @@
 [package]
 name = "emojiji"
-version = "0.1.9"
+version = "0.1.10"
 edition = "2024"
 
 [dependencies]
 iced = "0.14.0"
 unicode-segmentation = "1.13.2"
-
-[build-dependencies]
-slint-build = "1.14.1"
